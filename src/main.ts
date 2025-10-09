@@ -17,12 +17,15 @@ const lemon = new Konva.Shape({
 const x = stage.width() / 2;
 const y = stage.height() / 2;
 context.beginPath();
+// start at left middle of lemon
 context.moveTo(x - 100, y);
-// top curve left, right
+// upper-left curve towards top center
 context.quadraticCurveTo(x - 40, y - 75, x, y - 70);
+// upper-right curve towards right center
 context.quadraticCurveTo(x + 40, y - 75, x + 100, y);
-// bottom curve left, right
+// lower-left curve toward bottom center
 context.quadraticCurveTo(x + 40, y + 75, x, y + 70);
+// lower-right curve towards left center
 context.quadraticCurveTo(x - 40, y + 75, x - 100, y);
 context.closePath();
 context.fillStrokeShape(shape);
@@ -42,7 +45,7 @@ lemon.on('mouseout', () => {
     stage.container().style.cursor = 'default';
 });
 
-// transform center
+// set transform origin to center of shape
 lemon.offsetX(stage.width() - 500);
 lemon.offsetY(stage.height() - 500);
 
